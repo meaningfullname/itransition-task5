@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      ConnectionStrings__Default: Host=db;Database=task5;Username=task5;Password=task5
+      Smtp__Host: mail
+      Smtp__Port: 1025
+      Smtp__From: noreply@localhost
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: task5
+      POSTGRES_PASSWORD: task5
+      POSTGRES_DB: task5
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: pg_isready -U task5
+      interval: 2s
+      retries: 20
+
+  mail:
+    image: axllent/mailpit
+    ports: ["8025:8025"]
+
+volumes:
+  db:

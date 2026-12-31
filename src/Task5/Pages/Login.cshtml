@@ -1,0 +1,23 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<form method="post" class="mx-auto mt-10 flex max-w-sm flex-col gap-4">
+    <h1 class="text-xl font-semibold">Sign in</h1>
+    <div asp-validation-summary="ModelOnly" class="alert alert-soft alert-error" role="alert"></div>
+    <label class="floating-label">
+        <span>E-mail</span>
+        <input asp-for="Email" type="email" class="input w-full" placeholder="E-mail" autocomplete="username" required autofocus>
+    </label>
+    <span asp-validation-for="Email" class="text-sm text-error empty:hidden"></span>
+    <label class="floating-label">
+        <span>Password</span>
+        <input asp-for="Password" type="password" class="input w-full" placeholder="Password" autocomplete="current-password" required>
+    </label>
+    <span asp-validation-for="Password" class="text-sm text-error empty:hidden"></span>
+    <label class="flex items-center gap-2"><input asp-for="Remember" class="checkbox checkbox-sm"> Remember me</label>
+    <button class="btn btn-primary">Sign in</button>
+    <p>Don't have an account? <a class="link link-primary" asp-page="/Register">Sign up</a></p>
+</form>

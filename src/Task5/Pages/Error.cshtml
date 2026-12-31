@@ -1,0 +1,8 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="alert alert-soft alert-error mb-4" role="alert">@Model.Text</div>
+<a class="link link-primary" asp-page="/Index">Back to the user list</a>

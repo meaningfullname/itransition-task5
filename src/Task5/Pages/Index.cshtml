@@ -1,0 +1,83 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Users";
+    var me = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var columns = new Dictionary<string, string>
+    {
+        ["name"] = "Name",
+        ["email"] = "E-mail",
+        ["status"] = "Status",
+        ["login"] = "Last login",
+        ["registered"] = "Registered"
+    };
+}
+
+<div class="rounded-box border border-base-300">
+    <div class="flex flex-wrap items-center gap-2 border-b border-base-300 p-2" role="toolbar">
+        <span class="tooltip tooltip-bottom" data-tip="Block selected">
+            <button form="users" name="command" value="block" class="btn btn-sm btn-outline btn-primary" data-needs-selection disabled><i class="bi bi-lock-fill"></i> Block</button>
+        </span>
+        <span class="tooltip tooltip-bottom" data-tip="Unblock selected">
+            <button form="users" name="command" value="unblock" class="btn btn-sm btn-outline btn-primary" aria-label="Unblock" data-needs-selection disabled><i class="bi bi-unlock-fill"></i></button>
+        </span>
+        <span class="tooltip tooltip-bottom" data-tip="Delete selected">
+            <button form="users" name="command" value="delete" class="btn btn-sm btn-outline btn-error" aria-label="Delete" data-needs-selection disabled><i class="bi bi-trash-fill"></i></button>
+        </span>
+        <span class="tooltip tooltip-bottom" data-tip="Delete all unverified">
+            <button form="users" name="command" value="delete-unverified" class="btn btn-sm btn-outline btn-error" aria-label="Delete unverified" disabled="@(!Model.HasUnverified)"><i class="bi bi-person-x-fill"></i></button>
+        </span>
+        <form class="sm:ml-auto">
+            <input type="hidden" name="sort" value="@Model.Sort">
+            <input type="hidden" name="desc" value="@Model.Desc.ToString()">
+            <input type="search" name="q" value="@Model.Q" class="input input-sm" placeholder="Filter" aria-label="Filter">
+        </form>
+    </div>
+
+    <form method="post" id="users" class="overflow-x-auto" asp-route-sort="@Model.Sort" asp-route-desc="@Model.Desc" asp-route-q="@Model.Q">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="w-10"><input type="checkbox" class="checkbox checkbox-sm" id="selectAll" aria-label="Select all" autocomplete="off"></th>
+                    @foreach (var (key, title) in columns)
+                    {
+                        var current = key == Model.Sort;
+                        <th class="whitespace-nowrap">
+                            <a asp-page="/Index" asp-route-sort="@key" asp-route-desc="@(current && !Model.Desc)" asp-route-q="@Model.Q">@title</a>
+                            @if (current)
+                            {
+                                <i class="bi @(Model.Desc ? "bi-arrow-down" : "bi-arrow-up")"></i>
+                            }
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr class="hover:bg-base-200 @(user.IsBlocked ? "text-base-content/50" : "")">
+                        <td><input type="checkbox" class="checkbox checkbox-sm" name="ids" value="@user.Id" aria-label="Select @user.Name" autocomplete="off"></td>
+                        <td><span class="@(user.IsBlocked ? "line-through" : "")">@user.Name</span> @(user.Id.ToString() == me ? "(you)" : "")</td>
+                        <td>@user.Email</td>
+                        <td>@user.Status</td>
+                        <td class="whitespace-nowrap">
+                            @if (user.LastLoginAt is null)
+                            {
+                                <text>Never</text>
+                            }
+                            else
+                            {
+                                <time class="tooltip tooltip-left" datetime="@user.LastLoginAt.Value.ToString("O")"></time>
+                            }
+                        </td>
+                        <td class="whitespace-nowrap"><time class="tooltip tooltip-left" datetime="@user.RegisteredAt.ToString("O")"></time></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </form>
+    @if (Model.Users.Count == 0)
+    {
+        <p class="p-4">No users match "@Model.Q".</p>
+    }
+</div>

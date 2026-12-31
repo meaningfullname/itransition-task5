@@ -1,0 +1,5 @@
+bin/
+obj/
+node_modules/
+src/Task5/wwwroot/site.css
+.env

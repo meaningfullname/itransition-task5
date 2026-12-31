@@ -1,0 +1,26 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Sign up";
+}
+
+<form method="post" class="mx-auto mt-10 flex max-w-sm flex-col gap-4">
+    <h1 class="text-xl font-semibold">Sign up</h1>
+    <label class="floating-label">
+        <span>Name</span>
+        <input asp-for="Name" class="input w-full" placeholder="Name" autocomplete="name" required autofocus>
+    </label>
+    <span asp-validation-for="Name" class="text-sm text-error empty:hidden"></span>
+    <label class="floating-label">
+        <span>E-mail</span>
+        <input asp-for="Email" type="email" class="input w-full" placeholder="E-mail" autocomplete="username" required>
+    </label>
+    <span asp-validation-for="Email" class="text-sm text-error empty:hidden"></span>
+    <label class="floating-label">
+        <span>Password</span>
+        <input asp-for="Password" type="password" class="input w-full" placeholder="Password" autocomplete="new-password" required>
+    </label>
+    <span asp-validation-for="Password" class="text-sm text-error empty:hidden"></span>
+    <button class="btn btn-primary">Sign up</button>
+    <p>Already have an account? <a class="link link-primary" asp-page="/Login">Sign in</a></p>
+</form>

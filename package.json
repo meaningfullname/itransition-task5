@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i src/Task5/Styles/site.css -o src/Task5/wwwroot/site.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "daisyui": "^5.0.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
